@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocMind AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🤖 DocMind AI</h1>
+        <p>Upload documents, summarize, and chat with AI</p>
+    </div>
+
+    <!-- UPLOAD SECTION -->
+    <div class="card">
+
+        <h2>📁 Upload Document</h2>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+
+            <label class="label-text">Choose File</label>
+
+            <input type="file" name="file" required>
+
+            <button type="submit" class="btn">
+                Upload & Generate Summary
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- FILE DISPLAY -->
+    {% if filename %}
+    <div class="card">
+
+        <h2>📄 Uploaded File</h2>
+
+        <p class="file-name">{{ filename }}</p>
+
+    </div>
+    {% endif %}
+
+    <!-- SUMMARY -->
+    {% if summary %}
+    <div class="card">
+
+        <h2>📝 Document Summary</h2>
+
+        <div class="box">
+            {{ summary }}
+        </div>
+
+    </div>
+    {% endif %}
+
+    <!-- CHAT SECTION -->
+    <div class="card">
+
+        <h2>🤖 Ask AI</h2>
+
+        <form action="/ask" method="POST" class="chat-form">
+
+            <input type="text"
+                   name="question"
+                   placeholder="Ask something about your document..."
+                   required>
+
+            <button type="submit">
+                ➤
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- ANSWER -->
+    {% if answer %}
+    <div class="card">
+
+        <h2>💡 AI Answer</h2>
+
+        <div class="box">
+            {{ answer }}
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
