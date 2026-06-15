@@ -1,0 +1,205 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    color: #fff;
+    padding: 30px;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.header p {
+    color: #cbd5e1;
+    margin-top: 5px;
+}
+
+/* =========================
+   CARD DESIGN
+========================= */
+
+.card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* Center card */
+.center {
+    text-align: center;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+.card h2 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    color: #e2e8f0;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+input[type="file"],
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    outline: none;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* Process button special */
+.process {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+/* =========================
+   TEXT BOX (SUMMARY / ANSWER)
+========================= */
+
+.box {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 10px;
+    color: #e2e8f0;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* =========================
+   FILE NAME DISPLAY
+========================= */
+
+.file-name {
+    background: rgba(255,255,255,0.05);
+    padding: 10px;
+    border-radius: 10px;
+    color: #cbd5e1;
+}
+
+/* =========================
+   CHAT SECTION
+========================= */
+
+.chat-form {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-form input {
+    flex: 1;
+    margin: 0;
+}
+
+.chat-form button {
+    width: 60px;
+    border-radius: 10px;
+    border: none;
+    background: #6366f1;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* =========================
+   LABEL TEXT
+========================= */
+
+.label-text {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .chat-form {
+        flex-direction: column;
+    }
+
+    .chat-form button {
+        width: 100%;
+    }
+}
